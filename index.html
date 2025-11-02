@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 пород кошек | Энциклопедия кошачьих пород</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #e63946;
+            --secondary-color: #f8f9fa;
+            --accent-color: #ffb4a2;
+            --text-color: #1d3557;
+            --card-color: #ffffff;
+        }
+
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, white 0%, var(--secondary-color) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><path d="M30,40 Q50,20 70,40 T90,40" stroke="%23e63946" fill="none" stroke-width="2"/><path d="M25,60 Q50,80 75,60 T95,60" stroke="%23e63946" fill="none" stroke-width="2"/><circle cx="20" cy="35" r="3" fill="%23e63946"/><circle cx="80" cy="35" r="3" fill="%23e63946"/></svg>');
+            background-repeat: repeat;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #c1121f;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.3);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--card-color);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .cat-breeds {
+            padding: 80px 0;
+            background-color: var(--secondary-color);
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background-color: white;
+            color: var(--text-color);
+            border: 2px solid var(--primary-color);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .breeds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .breed-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .breed-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .breed-img {
+            height: 200px;
+            background-color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 3rem;
+        }
+
+        .breed-info {
+            padding: 20px;
+        }
+
+        .breed-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .breed-info p {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .breed-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .breed-tag {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .counter-section {
+            padding: 80px 0;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+        }
+
+        .counter-section h2 {
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+        }
+
+        .counter-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .counter-item {
+            margin: 20px;
+        }
+
+        .counter {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .counter-label {
+            font-size: 1.2rem;
+        }
+
+        .newsletter {
+            padding: 80px 0;
+            background-color: white;
+            text-align: center;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .form-control {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        footer {
+            background-color: var(--text-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links li {
+            margin: 0 15px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                margin-top: 20px;
+            }
+
+            .nav-links li {
+                margin: 0 10px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .counter-container {
+                flex-direction: column;
+            }
+
+            .form-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-paw"></i>
+                    Кошачья Энциклопедия
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#breeds">Породы</a></li>
+                    <li><a href="#facts">Факты</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container hero-content fade-in">
+            <h1>100 пород кошек</h1>
+            <p>Откройте для себя удивительный мир кошачьих пород. От пушистых персов до грациозных сиамов - здесь вы найдете информацию о всех популярных породах кошек.</p>
+            <a href="#breeds" class="btn">Исследовать породы</a>
+        </div>
+    </section>
+
+    <section class="features" id="facts">
+        <div class="container">
+            <h2 class="section-title">Интересные факты о кошках</h2>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Умные создания</h3>
+                    <p>Кошки обладают интеллектом, сравнимым с интеллектом 2-летнего ребенка. Они могут решать простые задачи и запоминать до 30 команд.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Уникальный пульс</h3>
+                    <p>Сердцебиение кошки почти в два раза быстрее человеческого - от 110 до 140 ударов в минуту.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <h3>Внутренний компас</h3>
+                    <p>Кошки имеют внутреннюю систему навигации, похожую на GPS. Они могут находить дорогу домой на расстоянии нескольких километров.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cat-breeds" id="breeds">
+        <div class="container">
+            <h2 class="section-title">Популярные породы кошек</h2>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все породы</button>
+                <button class="filter-btn" data-filter="longhair">Длинношерстные</button>
+                <button class="filter-btn" data-filter="shorthair">Короткошерстные</button>
+                <button class="filter-btn" data-filter="rare">Редкие</button>
+            </div>
+            
+            <div class="breeds-grid">
+                <!-- Породы будут добавлены через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <section class="counter-section">
+        <div class="container">
+            <h2>Кошачья статистика</h2>
+            <div class="counter-container">
+                <div class="counter-item">
+                    <div class="counter" data-target="100">0</div>
+                    <div class="counter-label">Пород кошек</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter" data-target="600">0</div>
+                    <div class="counter-label">Млн лет эволюции</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter" data-target="94">0</div>
+                    <div class="counter-label">% ДНК с тиграми</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter" id="contact">
+        <div class="container">
+            <h2 class="section-title">Узнавайте о новых породах</h2>
+            <p>Подпишитесь на нашу рассылку и получайте информацию о новых породах кошек и интересные факты</p>
+            <form class="newsletter-form">
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Ваше имя" required>
+                    <input type="email" class="form-control" placeholder="Ваш email" required>
+                </div>
+                <button type="submit" class="btn">Подписаться</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="logo" style="color: white;">
+                    <i class="fas fa-paw"></i>
+                    Кошачья Энциклопедия
+                </a>
+                <ul class="footer-links">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#breeds">Породы</a></li>
+                    <li><a href="#facts">Факты</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+                <p class="copyright">yefance</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Данные о породах кошек
+        const catBreeds = [
+            { name: "Персидская", description: "Пушистая и спокойная порода с приплюснутой мордочкой.", tags: ["longhair", "calm"], icon: "fa-cat" },
+            { name: "Сиамская", description: "Элегантная и разговорчивая порода с ярко-голубыми глазами.", tags: ["shorthair", "active"], icon: "fa-cat" },
+            { name: "Мейн-кун", description: "Крупная порода с кисточками на ушах и дружелюбным характером.", tags: ["longhair", "large"], icon: "fa-cat" },
+            { name: "Бенгальская", description: "Экзотическая порода с леопардовым окрасом и активным нравом.", tags: ["shorthair", "active", "rare"], icon: "fa-paw" },
+            { name: "Сфинкс", description: "Бесшерстная порода с морщинистой кожей и теплым телом.", tags: ["hairless", "rare"], icon: "fa-cat" },
+            { name: "Британская", description: "Коренастая порода с плюшевой шерстью и независимым характером.", tags: ["shorthair", "calm"], icon: "fa-cat" },
+            { name: "Русская голубая", description: "Изящная порода с серебристо-голубой шерстью и зелеными глазами.", tags: ["shorthair", "elegant"], icon: "fa-cat" },
+            { name: "Норвежская лесная", description: "Крепкая порода с густой шерстью, адаптированная к холодному климату.", tags: ["longhair", "large"], icon: "fa-tree" },
+            { name: "Абиссинская", description: "Подвижная и любознательная порода с тикированной шерстью.", tags: ["shorthair", "active"], icon: "fa-cat" },
+            { name: "Шотландская вислоухая", description: "Порода с загнутыми ушами и спокойным характером.", tags: ["shorthair", "calm"], icon: "fa-cat" },
+            { name: "Сибирская", description: "Пушистая порода с гипоаллергенной шерстью и дружелюбным нравом.", tags: ["longhair", "hypoallergenic"], icon: "fa-snowflake" },
+            { name: "Ориентальная", description: "Стройная порода с большими ушами и разнообразными окрасами.", tags: ["shorthair", "elegant"], icon: "fa-cat" }
+        ];
+
+        // Функция для отображения пород
+        function displayBreeds(filter = "all") {
+            const breedsGrid = document.querySelector('.breeds-grid');
+            breedsGrid.innerHTML = '';
+            
+            const filteredBreeds = filter === "all" 
+                ? catBreeds 
+                : catBreeds.filter(breed => breed.tags.includes(filter));
+            
+            filteredBreeds.forEach(breed => {
+                const breedCard = document.createElement('div');
+                breedCard.className = 'breed-card fade-in';
+                breedCard.innerHTML = `
+                    <div class="breed-img">
+                        <i class="fas ${breed.icon}"></i>
+                    </div>
+                    <div class="breed-info">
+                        <h3>${breed.name}</h3>
+                        <p>${breed.description}</p>
+                        <div class="breed-tags">
+                            ${breed.tags.map(tag => `<span class="breed-tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                breedsGrid.appendChild(breedCard);
+            });
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            displayBreeds();
+            
+            // Фильтрация пород
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    displayBreeds(this.getAttribute('data-filter'));
+                });
+            });
+            
+            // Плавная прокрутка для навигационных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Анимация счетчиков
+            function animateCounter() {
+                const counters = document.querySelectorAll('.counter');
+                const speed = 200;
+                
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const increment = target / speed;
+                    
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + increment);
+                        setTimeout(() => animateCounter(), 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                });
+            }
+
+            // Запуск анимации счетчиков при прокрутке до секции
+            const counterSection = document.querySelector('.counter-section');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.3
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            observer.observe(counterSection);
+
+            // Анимация появления элементов при прокрутке
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            fadeElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                fadeObserver.observe(element);
+            });
+
+            // Обработка формы
+            document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Спасибо за подписку! Теперь вы будете получать уведомления о новых породах кошек.');
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>
